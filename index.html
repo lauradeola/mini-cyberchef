@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini CyberChef</title>
+<meta name="description" content="Codifique, decifre e gere hashes direto no navegador: Base64, hex, URL, César, Vigenère, MD5 e SHA.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Mini CyberChef</h1>
+    <p>Codifique, decifre e gere hashes direto no navegador. Nada sai da sua máquina.</p>
+  </header>
+
+  <div class="layout">
+    <nav id="ops" class="ops" aria-label="Operações"></nav>
+
+    <main>
+      <section class="painel" aria-labelledby="titulo-op">
+        <div>
+          <h2 id="titulo-op"></h2>
+          <p id="desc-op" class="desc"></p>
+        </div>
+
+        <div id="controles" class="controles">
+          <div id="grupo-modo" class="modo" role="group" aria-label="Direção">
+            <button type="button" data-modo="codificar" aria-pressed="true">Codificar</button>
+            <button type="button" data-modo="decodificar" aria-pressed="false">Decodificar</button>
+          </div>
+
+          <div id="campo-deslocamento" class="campo" hidden>
+            <label for="deslocamento">Deslocamento</label>
+            <input id="deslocamento" type="number" min="1" max="25" value="3">
+            <button id="rot13" type="button" class="botao">ROT13</button>
+          </div>
+
+          <div id="campo-chave" class="campo" hidden>
+            <label for="chave">Chave</label>
+            <input id="chave" type="text" autocomplete="off" spellcheck="false" placeholder="só letras">
+          </div>
+
+          <div id="campo-todos" class="campo" hidden>
+            <input id="todos" type="checkbox">
+            <label for="todos">Testar todos os deslocamentos</label>
+          </div>
+        </div>
+
+        <div>
+          <div class="rotulo-linha">
+            <label for="entrada">Entrada</label>
+            <div class="acoes">
+              <button id="exemplo" type="button" class="botao">Inserir exemplo</button>
+            </div>
+          </div>
+          <textarea id="entrada" spellcheck="false" placeholder="Digite ou cole o texto aqui"></textarea>
+        </div>
+
+        <div>
+          <div class="rotulo-linha">
+            <span id="rotulo-saida">Saída</span>
+            <div class="acoes">
+              <button id="usar" type="button" class="botao">Usar como entrada</button>
+              <button id="copiar" type="button" class="botao">Copiar</button>
+            </div>
+          </div>
+          <output id="saida" class="saida" for="entrada" aria-labelledby="rotulo-saida" aria-live="polite" data-vazio="O resultado aparece aqui."></output>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="rodape">
+    <p>Tudo é processado no seu navegador. Base64, hex e cifras clássicas não protegem informação de verdade, e MD5 e SHA-1 não servem mais para guardar senhas. Esta ferramenta é para estudo e para resolver desafios de CTF.</p>
+  </footer>
+
+  <script src="cripto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
